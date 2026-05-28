@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Go AIRLines | Premium Flight Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#" onclick="window.location.reload();">
+      <img src="Image1.png" alt="Logo" width="36" height="36" class="me-2" onerror="this.style.display='none'">
+      <h1 class="m-0">To-Go AIRLines</h1>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-3 align-items-center"> 
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#" onclick="window.location.reload();">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-signup-premium px-3 py-1.5 rounded-pill" href="signup.html">SignUp</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-split-section" id="bg"> 
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      
+      <div class="col-xl-5 col-lg-6" id="editorialTextColumn">
+        <div id="pageHeader">
+          <h1 class="editorial-heading">Discover Premium Journey With Us!</h1>
+          <p class="lead mt-4 text-muted fs-5">
+            Track dynamic operational flight schedules natively matching micro-datasets around global sectors seamlessly.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-xl-7 col-lg-6">
+        <div id="bookingModuleContainer" class="card card-booking p-4 p-md-4 fade-transition">
+          
+          <div id="searchFormLayout">
+            <div class="step-timeline">
+                <span class="step-node active">Search</span>
+                <span class="step-node">Passengers</span>
+                <span class="step-node">Secure Settlement</span>
+            </div>
+            <form class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">From</label>
+                <input type="text" id="fromCity" class="form-control" placeholder="Departure Hub Location" value="Hyderabad">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">To</label>
+                <input type="text" id="toCity" class="form-control" placeholder="e.g. Delhi, Mumbai, Bengaluru">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Departure Date</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Return Date</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Passengers</label>
+                <select id="passengersSelect" class="form-select">
+                  <option selected value="Any">Select Passengers (Any)</option>
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Cabin Tier Class</label>
+                <select id="classSelect" class="form-select">
+                  <option selected value="Any">Select Class (Any)</option>
+                  <option value="Economy">Economy Class</option>
+                  <option value="Business">Business Class</option>
+                </select>
+              </div>
+              <div class="col-12 pt-2">
+                <button id="searchBtn" class="btn btn-search-premium w-100 py-3">Search Route Indices</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="checkoutFormLayout" class="d-none">
+            <div class="step-timeline">
+                <span class="step-node text-success">✓ Search</span>
+                <span class="step-node active">Passengers</span>
+                <span class="step-node">Secure Settlement</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0 text-dark">Traveler Documentation</h4>
+                <button id="backToResultsBtn" class="btn btn-link text-decoration-none text-muted p-0 small">← Modify Flight</button>
+            </div>
+            <div id="selectedFlightSummary" class="summary-badge mb-4"></div>
+            <form id="passengerDataForm" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">First Name(As per Passport)</label>
+                    <input type="text" id="passFirstName" class="form-control" required placeholder="John">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Last Name Surname</label>
+                    <input type="text" id="passLastName" class="form-control" required placeholder="Doe">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="passEmail" class="form-control" required placeholder="johndoe@example.com">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone Contact Number</label>
+                    <input type="tel" class="form-control" required placeholder="+91 98765 43210">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Passport Number ID</label>
+                    <input type="text" class="form-control" placeholder="Optional for Domestic">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Catering Preference</label>
+                    <select id="passMeal" class="form-select">
+                        <option selected>Standard Continental Meal</option>
+                        <option>Vegetarian Meal</option>
+                        <option>Asian Vegetarian Meal</option>
+                        <option>Diabetic Friendly Meal</option>
+                        <option>No Meal Preference</option>
+                    </select>
+                </div>
+                <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-search-premium w-100 py-3">Proceed to Gateway Payment</button>
+                </div>
+            </form>
+          </div>
+
+          <div id="paymentFormLayout" class="d-none">
+            <div class="step-timeline">
+                <span class="step-node text-success">✓ Search</span>
+                <span class="step-node text-success">✓ Passengers</span>
+                <span class="step-node active">Secure Settlement</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0 text-dark">Secure Gateway Settlement</h4>
+                <button id="backToPassengerBtn" class="btn btn-link text-decoration-none text-muted p-0 small">← Profile Dossier</button>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-5 d-flex flex-column gap-2">
+                    <div class="payment-method-card active" onclick="switchPaymentView('cardPayment')">
+                        <h6 class="fw-bold mb-1">💳 Credit / Debit Card</h6>
+                        <span class="text-muted small" style="font-size:0.75rem;">Visa, MasterCard, Amex system profiles</span>
+                    </div>
+                    <div class="payment-method-card" onclick="switchPaymentView('upiPayment')">
+                        <h6 class="fw-bold mb-1">📱 UPI Smart Transfer</h6>
+                        <span class="text-muted small" style="font-size:0.75rem;">Instant Virtual Verification Routing</span>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div id="cardPaymentLayout" class="p-3 bg-light rounded-4 border">
+                        <form id="cardPaymentForm" class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Cardholder Full Legal Name</label>
+                                <input type="text" class="form-control bg-white" required placeholder="John Doe">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Credit Card Token Number</label>
+                                <input type="text" class="form-control bg-white" required placeholder="4321 0000 0000 8901" maxlength="19">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control bg-white" required placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Security CVV Code</label>
+                                <input type="password" class="form-control bg-white" required placeholder="•••" maxlength="3">
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-search-premium w-100 py-2.5">Authorize Clear Transaction</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="upiPaymentLayout" class="d-none p-3 bg-light rounded-4 border text-center">
+                        <h6 class="fw-bold mb-3">Dynamic Terminal QR Intercept</h6>
+                        <div class="bg-white p-2 d-inline-block rounded-3 border mb-3">
+                            <div style="width:140px; height:140px; background: repeating-conic-gradient(#0f172a 0% 25%, #fff 0% 50%) 0% 0%/20px 20px;"></div>
+                        </div>
+                        <p class="text-muted small mb-3">Or authorize via Virtual Payment Address (VPA)</p>
+                        <form id="upiPaymentForm" class="row g-2 justify-content-center">
+                            <div class="col-11">
+                                <input type="text" class="form-control text-center bg-white" required placeholder="username@upi">
+                            </div>
+                            <div class="col-11">
+                                <button type="submit" class="btn btn-search-premium w-100 py-2">Verify & Request Collect</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+          </div>
+
+          <div id="confirmationLayout" class="d-none">
+             <div class="text-center mb-4">
+                 <div class="bg-success text-white d-inline-block rounded-circle px-3 py-2 fs-4 fw-bold mb-2">✓</div>
+                 <h4 class="fw-bold text-dark">Transaction Successfully Authorized</h4>
+                 <p class="text-muted small">Downstream flight ticket allocation matrix completed cleanly.</p>
+             </div>
+             <div class="ticket-receipt-card mx-auto">
+                 <div class="ticket-header d-flex justify-content-between align-items-center">
+                     <div>
+                         <h5 id="confAirline" class="fw-bold m-0 text-uppercase tracking-wider">Airline</h5>
+                         <span class="small opacity-75" style="font-size:0.75rem;">Digital Receipt Token</span>
+                     </div>
+                     <div class="text-end">
+                         <span class="d-block opacity-75 small" style="font-size:0.75rem;">PNR REFERENCE LOG</span>
+                         <h5 id="confPnr" class="fw-bold m-0 text-warning">SKYL7301</h5>
+                     </div>
+                 </div>
+                 <div class="p-4 bg-white">
+                     <div class="row g-3 text-dark mb-2">
+                         <div class="col-12">
+                             <span class="text-muted d-block small text-uppercase" style="font-size:0.7rem; font-weight:700;">Traveler Legal Credentials Record</span>
+                             <h6 id="confName" class="fw-bold m-0">Bobby</h6>
+                         </div>
+                         <div class="col-6">
+                             <span class="text-muted d-block small text-uppercase" style="font-size:0.7rem; font-weight:700;">Cabin Tier Class</span>
+                             <h6 id="confClass" class="fw-bold m-0">Economy</h6>
+                         </div>
+                         <div class="col-6">
+                             <span class="text-muted d-block small text-uppercase" style="font-size:0.7rem; font-weight:700;">Flight Vector Code</span>
+                             <h6 id="confCode" class="fw-bold m-0">6E-944</h6>
+                         </div>
+                         <div class="col-5">
+                             <span class="text-muted d-block small text-uppercase" style="font-size:0.7rem; font-weight:700;">Origin Hub</span>
+                             <h5 class="fw-bold text-dark m-0">HYD</h5>
+                         </div>
+                         <div class="col-2 text-center align-self-center text-muted">&rarr;</div>
+                         <div class="col-5 text-end">
+                             <span class="text-muted d-block small text-uppercase" style="font-size:0.7rem; font-weight:700;">Destination Hub</span>
+                             <h5 id="confDest" class="fw-bold text-primary m-0">DEL</h5>
+                         </div>
+                     </div>
+                     <div class="ticket-cutout-line"></div>
+                     <div class="row text-dark small pt-1 text-center bg-light p-2 rounded-3 g-2">
+                         <div class="col-4 border-end">
+                             <span class="text-muted d-block text-uppercase" style="font-size:0.65rem;">Departure</span>
+                             <strong id="confTime" class="small">08:30 PM</strong>
+                         </div>
+                         <div class="col-4 border-end">
+                             <span class="text-muted d-block text-uppercase" style="font-size:0.65rem;">Gate Terminal</span>
+                             <strong class="small">T3 - 14B</strong>
+                         </div>
+                         <div class="col-4">
+                             <span class="text-muted d-block text-uppercase" style="font-size:0.65rem;">Seat Index</span>
+                             <strong id="confSeat" class="small">12F</strong>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+             <div class="text-center mt-4">
+                 <button class="btn btn-outline-dark btn-sm rounded-pill px-4" onclick="window.location.reload();">Return to Main Dashboard</button>
+             </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div id="flightResults" class="row g-4 mt-4"></div>
+
+  </div>
+
+</section>
+<footer class="py-4 mt-5 border-top" >
+    <div class="container">
+        <span class="text-muted small">© 2026 To-Go AIRLines. All rights reserved.</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>  
+</body>
+</html>
